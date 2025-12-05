@@ -16,9 +16,6 @@ std::vector<std::string> parseLine(std::string line) {
 bool checkValidId(long long& number) {
     auto n = std::to_string(number);
     int l = n.size();
-    if (l == 0) {
-        return false;
-    }
     if (l % 2 != 0) {
         return false;
     }
@@ -30,6 +27,14 @@ bool checkValidId(long long& number) {
     }
     return false;
 }
+bool checkValidId2(long long number) {
+    std::string n = std::to_string(number);
+    int l = n.size();
+    std::string n2 = n + n;
+    std::string t = n2.substr(1, 2 * l - 2);
+
+    return t.find(n) != std::string::npos;
+}
 
 void part1(std::vector<std::string> lines) {
     long long res = 0;
@@ -40,7 +45,7 @@ void part1(std::vector<std::string> lines) {
 
         auto n1 = std::stoll(first);
         auto n2 = std::stoll(second);
-        // std::cout << l << " " << n1 << " " << n2 << "\n";
+
         for (auto i = n1; i <= n2; i++) {
             if (checkValidId(i)) {
                 res += i;
@@ -49,12 +54,29 @@ void part1(std::vector<std::string> lines) {
     }
     std::cout << "Part 1: " << res << "\n";
 }
+void part2(std::vector<std::string> lines) {
+    long long res = 0;
+    for (auto l : lines) {
+        int pos = l.find("-");
+        auto first = l.substr(0, pos);
+        auto second = l.substr(pos + 1);
+
+        auto n1 = std::stoll(first);
+        auto n2 = std::stoll(second);
+        for (auto i = n1; i <= n2; i++) {
+            if (checkValidId2(i)) {
+                res += i;
+            }
+        }
+    }
+    std::cout << "Part 2: " << res << "\n";
+}
 int main() {
     std::string s;
 
     getline(std::cin, s);
     auto lines = parseLine(s);
     part1(lines);
-    // part2(lines);
+    part2(lines);
     return 0;
 }
