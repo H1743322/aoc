@@ -6,7 +6,7 @@
 
 const std::vector<char> wp = {'r', 'o', 'y', 'g', 'b', 'v'};
 
-int distance (const std::string line) {
+int distance (const std::string &line) {
 
     int size = wp.size();
 
