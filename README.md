@@ -1,9 +1,10 @@
 # Advent of Code
+My ok solutions
 
 # Run a solution
 
-Put `input.txt` in the  folder before running it.
+Needs to have `input.txt` in the folder.
 ```sh
-make 25-1
+make 26-1
 ```
 
